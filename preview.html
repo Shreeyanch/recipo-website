@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Repio GLB Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0e0e0e; display: flex; flex-direction: column;
+         align-items: center; justify-content: center; min-height: 100vh;
+         font-family: -apple-system, sans-serif; color: #fff; }
+  h1 { font-size: 13px; font-weight: 400; letter-spacing: 0.12em;
+       text-transform: uppercase; opacity: 0.4; margin-bottom: 16px; }
+  model-viewer {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle at 50% 40%, #1e1e1e 0%, #0a0a0a 100%);
+    border-radius: 16px;
+  }
+  p { margin-top: 14px; font-size: 11px; opacity: 0.3; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+  <h1>Repio · NFC Receipt Device</h1>
+
+  <model-viewer
+    src="repio.glb"
+    alt="Repio NFC receipt device"
+    camera-controls
+    auto-rotate
+    auto-rotate-delay="1000"
+    rotation-per-second="20deg"
+    environment-image="neutral"
+    exposure="1.1"
+    shadow-intensity="0.8"
+    shadow-softness="0.6"
+    camera-orbit="30deg 70deg 0.18m"
+    min-camera-orbit="auto auto 0.10m"
+    max-camera-orbit="auto auto 0.35m"
+  ></model-viewer>
+
+  <p>Drag to rotate · Scroll to zoom</p>
+
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js">
+  </script>
+</body>
+</html>
