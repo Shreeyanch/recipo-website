@@ -2,24 +2,30 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const path = require('path');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
 
-// Waitlist schema
+// Cache connection across serverless invocations
+let isConnected = false;
+async function connectDB() {
+  if (isConnected) return;
+  await mongoose.connect(process.env.MONGODB_URI);
+  isConnected = true;
+}
+
 const waitlistSchema = new mongoose.Schema({
   name:      { type: String, required: true, trim: true },
   email:     { type: String, required: true, trim: true, lowercase: true },
   createdAt: { type: Date, default: Date.now }
 });
 
-const Waitlist = mongoose.model('Waitlist', waitlistSchema);
+const Waitlist = mongoose.models.Waitlist || mongoose.model('Waitlist', waitlistSchema);
 
-// POST /api/waitlist
 app.post('/api/waitlist', async (req, res) => {
+  await connectDB();
+
   const { name, email } = req.body;
 
   if (!name || !email) {
@@ -37,19 +43,15 @@ app.post('/api/waitlist', async (req, res) => {
   }
 
   const entry = await Waitlist.create({ name, email });
-  res.status(201).json({ message: 'You\'re on the list!', id: entry._id });
+  res.status(201).json({ message: "You're on the list!", id: entry._id });
 });
 
-// Connect to MongoDB then start server
-const MONGO_URI = process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://localhost:27017/repio';
-const PORT = process.env.PORT || 3000;
-
-mongoose.connect(MONGO_URI)
-  .then(() => {
-    console.log('MongoDB connected');
+// Local dev only
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 3000;
+  connectDB().then(() => {
     app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
-  })
-  .catch(err => {
-    console.error('MongoDB connection error:', err);
-    process.exit(1);
   });
+}
+
+module.exports = app;

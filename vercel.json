@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/waitlist", "destination": "/api/waitlist" },
+    { "source": "/(.*)",         "destination": "/index.html" }
+  ]
+}
