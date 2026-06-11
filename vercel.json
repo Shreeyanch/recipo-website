@@ -1,1 +1,13 @@
-{}
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/waitlist.js", "use": "@vercel/node" },
+    { "src": "index.html",      "use": "@vercel/static" },
+    { "src": "*.png",           "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/waitlist", "dest": "/api/waitlist.js" },
+    { "src": "/(.*\\.png)",   "dest": "/$1" },
+    { "src": "/(.*)",         "dest": "/index.html" }
+  ]
+}
